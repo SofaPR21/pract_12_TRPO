@@ -1,0 +1,77 @@
+﻿<Page x:Class="Практическая__12.Pages.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:local="clr-namespace:Практическая__12.Pages"
+      mc:Ignorable="d" 
+      DataContext="{Binding RelativeSource={RelativeSource Self}}"
+      Title="Главная"
+      Style="{StaticResource MaterialDesignPageStyle}">
+
+    <Page.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="5"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+            <Button Click="go_form" 
+                    Margin="5"
+                    Style="{StaticResource MaterialDesignOutlinedButton}">Добавить</Button>
+            <Button Click="remove"
+                    Margin="5"
+                    Style="{StaticResource MaterialDesignOutlinedButton}">Удалить</Button>
+        </StackPanel>
+        
+        <ListView Grid.Row="1" 
+                  ItemsSource="{Binding service.Users}"
+                  MouseDoubleClick="Edit"
+                  SelectedItem="{Binding user}"
+                  Style="{StaticResource MaterialDesignListView}">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <materialDesign:Card Margin="0,4" Padding="8" Style="{StaticResource MaterialDesignCard}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{Binding Login}"/>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="{Binding Name}"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="{Binding Email}"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                    <TextBlock Text="{Binding Password}"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Right" 
+                                            VerticalAlignment="Center">
+                                    <TextBlock Text="Создан:" 
+                                               FontSize="10" Foreground="#888888" 
+                                               HorizontalAlignment="Right"/>
+                                    <TextBlock Text="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy HH:mm:ss}}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </materialDesign:Card>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
